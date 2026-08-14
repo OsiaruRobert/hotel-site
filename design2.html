@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nun River Hotel &amp; Spa — Yenagoa, Bayelsa State</title>
+<link rel="icon" type="image/png" href="images/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:      #1C3829;
+    --forest-deep: #12251A;
+    --forest-mid:  #2E5940;
+    --gold:        #C6A15B;
+    --gold-deep:   #A9843F;
+    --cream:       #FAF7F0;
+    --white:       #FFFFFF;
+    --ink:         #1E1E1C;
+    --ink-soft:    rgba(30,30,28,0.62);
+    --line:        rgba(30,30,28,0.10);
+    --max: 1200px;
+    --radius: 6px;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--white);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-weight:400;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+    line-height:1.15;
+  }
+  a{ color:inherit; text-decoration:none; }
+  img,svg{ display:block; max-width:100%; }
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 32px; }
+  a:focus-visible, button:focus-visible, input:focus-visible{ outline:2px solid var(--gold-deep); outline-offset:2px; }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  /* ---------- Utility bar ---------- */
+  .utility-bar{ background:var(--forest-deep); color:rgba(255,255,255,0.78); font-size:12.5px; }
+  .utility-bar .wrap{ display:flex; justify-content:space-between; align-items:center; padding:9px 32px; }
+  .utility-bar .u-links{ display:flex; gap:24px; }
+  .utility-bar a:hover{ color:#fff; }
+
+  /* ---------- Nav ---------- */
+  header{ position:sticky; top:0; z-index:100; background:var(--white); border-bottom:1px solid var(--line); }
+  nav.wrap{ display:flex; align-items:center; justify-content:space-between; padding:16px 32px; }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand-icon{ width:34px; height:34px; object-fit:contain; }
+  .brand-text{ font-family:'Playfair Display', serif; font-size:19px; color:var(--forest); font-weight:600; }
+  .nav-links{ display:flex; align-items:center; gap:32px; }
+  .nav-links a{ font-size:14px; font-weight:500; color:var(--ink); position:relative; padding:4px 0; }
+  .nav-links a::after{ content:''; position:absolute; left:0; bottom:0; height:2px; width:0; background:var(--gold-deep); transition:width .25s ease; }
+  .nav-links a:hover::after{ width:100%; }
+  .btn{ display:inline-block; font-family:'Inter',sans-serif; font-size:13.5px; font-weight:600; padding:12px 24px; border-radius:var(--radius); border:1px solid var(--forest); transition:background .25s ease, color .25s ease; }
+  .btn-primary{ background:var(--forest); color:#fff; }
+  .btn-primary:hover{ background:var(--forest-mid); }
+  .btn-outline{ background:transparent; color:var(--forest); }
+  .btn-outline:hover{ background:var(--forest); color:#fff; }
+  .menu-toggle{ display:none; background:none; border:0; font-size:24px; cursor:pointer; color:var(--forest); }
+
+  /* ---------- Hero ---------- */
+  .hero{ position:relative; height:88vh; min-height:560px; display:flex; align-items:center; justify-content:center; text-align:center;
+    background:linear-gradient(180deg, rgba(18,37,26,0.55) 0%, rgba(18,37,26,0.45) 55%, rgba(18,37,26,0.75) 100%), url('images/hero-bg.jpg') center/cover no-repeat;
+    background-color:var(--forest-deep);
+  }
+  .hero-inner{ position:relative; z-index:2; color:#fff; padding:0 24px; max-width:760px; }
+  .hero .kicker{ font-size:13px; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:18px; display:block; }
+  .hero h1{ font-size:clamp(36px,5.2vw,58px); margin-bottom:20px; }
+  .hero p{ font-size:17px; color:rgba(255,255,255,0.86); max-width:520px; margin:0 auto 32px; font-weight:300; }
+
+  /* ---------- Booking bar ---------- */
+  .booking-bar{
+    position:relative; z-index:5; max-width:1040px; margin:-46px auto 0; background:#fff;
+    border-radius:var(--radius); box-shadow:0 20px 44px rgba(18,37,26,0.18);
+    display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:0; overflow:hidden;
+  }
+  .booking-field{ padding:20px 26px; border-right:1px solid var(--line); }
+  .booking-field:last-of-type{ border-right:none; }
+  .booking-field label{ display:block; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); font-weight:600; margin-bottom:6px; }
+  .booking-field input, .booking-field select{
+    border:0; font-family:'Inter',sans-serif; font-size:15px; color:var(--ink); width:100%; background:transparent;
+  }
+  .booking-submit{ background:var(--gold-deep); color:#fff; border:0; padding:0 34px; font-family:'Inter',sans-serif; font-size:13.5px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; cursor:pointer; transition:background .25s ease; }
+  .booking-submit:hover{ background:var(--forest); }
+
+  /* ---------- Section shell ---------- */
+  section{ padding:110px 0; }
+  section.tight{ padding:84px 0; }
+  .cream{ background:var(--cream); }
+  .forest{ background:var(--forest); color:#fff; }
+  .section-head{ text-align:center; max-width:620px; margin:0 auto 56px; }
+  .section-head .kicker{ font-size:13px; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold-deep); font-weight:600; display:block; margin-bottom:14px; }
+  .forest .section-head .kicker{ color:var(--gold); }
+  .section-head h2{ font-size:clamp(30px,3.4vw,42px); }
+  .section-head p{ margin-top:16px; color:var(--ink-soft); font-size:16px; }
+  .forest .section-head p{ color:rgba(255,255,255,0.72); }
+
+  /* ---------- Welcome ---------- */
+  .welcome-grid{ display:grid; grid-template-columns:0.95fr 1.05fr; gap:64px; align-items:center; }
+  .welcome-art img{ width:100%; height:520px; object-fit:cover; border-radius:var(--radius); }
+  .welcome-copy .kicker{ font-size:13px; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold-deep); font-weight:600; display:block; margin-bottom:14px; }
+  .welcome-copy h2{ font-size:clamp(28px,3.2vw,38px); margin-bottom:20px; }
+  .welcome-copy p{ color:var(--ink-soft); margin-bottom:16px; font-size:16px; }
+  .welcome-stats{ display:flex; gap:0; margin-top:32px; border-top:1px solid var(--line); }
+  .welcome-stats div{ flex:1; padding:20px 20px 0 0; }
+  .welcome-stats b{ display:block; font-family:'Playfair Display',serif; font-size:26px; color:var(--forest); }
+  .welcome-stats span{ font-size:12.5px; color:var(--ink-soft); }
+
+  /* ---------- Rooms ---------- */
+  .room-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+  .room-card{ background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; transition:box-shadow .3s ease, transform .3s ease; }
+  .room-card:hover{ box-shadow:0 20px 40px rgba(18,37,26,0.12); transform:translateY(-4px); }
+  .room-art{ height:220px; overflow:hidden; }
+  .room-art img{ width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
+  .room-card:hover .room-art img{ transform:scale(1.05); }
+  .room-body{ padding:26px 26px 28px; }
+  .room-body .meta{ font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold-deep); font-weight:600; margin-bottom:8px; }
+  .room-body h3{ font-size:21px; margin-bottom:10px; }
+  .room-body p{ color:var(--ink-soft); font-size:14.5px; margin-bottom:20px; }
+  .room-foot{ display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--line); padding-top:16px; }
+  .room-foot .price{ font-family:'Playfair Display',serif; font-size:19px; color:var(--forest); }
+  .room-foot .price span{ font-family:'Inter',sans-serif; font-size:12px; color:var(--ink-soft); font-weight:400; }
+  .room-foot a{ font-size:13px; font-weight:600; color:var(--forest); border-bottom:1px solid var(--gold-deep); padding-bottom:2px; }
+
+  /* ---------- Dining ---------- */
+  .dine-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+  .dine-card{ background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.16); border-radius:var(--radius); overflow:hidden; }
+  .dine-img{ height:200px; overflow:hidden; }
+  .dine-img img{ width:100%; height:100%; object-fit:cover; }
+  .dine-body{ padding:26px 26px 30px; }
+  .dine-body .meta{ font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:10px; display:block; }
+  .dine-card h3{ font-size:21px; color:#fff; margin-bottom:10px; }
+  .dine-card p{ color:rgba(255,255,255,0.72); font-size:14.5px; }
+
+  /* ---------- Amenities ---------- */
+  .amenity-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  .amenity-item{ background:#fff; padding:34px 28px; text-align:center; }
+  .amenity-item svg{ margin:0 auto 16px; }
+  .amenity-item h4{ font-size:16.5px; margin-bottom:8px; }
+  .amenity-item p{ font-size:13.5px; color:var(--ink-soft); }
+
+  /* ---------- Gallery ---------- */
+  .gallery-grid{ display:grid; grid-template-columns:repeat(5,1fr); gap:14px; }
+  .g-item{ border-radius:var(--radius); overflow:hidden; height:280px; }
+  .g-item img{ width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
+  .g-item:hover img{ transform:scale(1.06); }
+
+  /* ---------- Location ---------- */
+  .loc-grid{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+  .map-frame{ border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); }
+  .map-frame iframe{ display:block; width:100%; height:400px; border:0; }
+  .loc-list{ margin-top:26px; list-style:none; }
+  .loc-list li{ display:flex; justify-content:space-between; padding:15px 0; border-bottom:1px solid var(--line); font-size:14.5px; }
+  .loc-list li b{ font-weight:600; }
+  .loc-list li span{ color:var(--ink-soft); }
+
+  /* ---------- Testimonials ---------- */
+  .testi-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:36px; }
+  .testi-card{ text-align:center; padding:0 12px; }
+  .testi-card .stars{ color:var(--gold-deep); font-size:15px; margin-bottom:16px; letter-spacing:2px; }
+  .testi-card p{ font-size:16px; color:var(--ink); margin-bottom:18px; }
+  .testi-card .who{ font-size:13px; color:var(--ink-soft); font-weight:600; }
+
+  /* ---------- CTA ---------- */
+  .cta-banner{ background:var(--gold-deep); text-align:center; padding:80px 0; }
+  .cta-banner h2{ color:#fff; font-size:clamp(28px,3.6vw,42px); max-width:600px; margin:0 auto 26px; }
+  .cta-banner .btn{ border-color:#fff; }
+  .cta-banner .btn-primary{ background:var(--forest-deep); }
+
+  /* ---------- Footer ---------- */
+  footer{ background:var(--forest-deep); color:rgba(255,255,255,0.68); padding:64px 0 26px; }
+  .foot-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:48px; margin-bottom:50px; }
+  .foot-brand{ display:flex; align-items:center; gap:12px; font-family:'Playfair Display',serif; font-size:21px; color:#fff; margin-bottom:14px; }
+  .foot-brand img{ width:28px; height:28px; }
+  .foot-grid p{ font-size:14px; line-height:1.7; }
+  .foot-col h5{ font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); margin-bottom:16px; }
+  .foot-col a, .foot-col span{ display:block; font-size:14px; margin-bottom:10px; color:rgba(255,255,255,0.68); }
+  .foot-col a:hover{ color:var(--gold); }
+  .foot-bottom{ border-top:1px solid rgba(255,255,255,0.14); padding-top:22px; display:flex; justify-content:space-between; font-size:12.5px; color:rgba(255,255,255,0.45); flex-wrap:wrap; gap:10px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .welcome-grid, .loc-grid{ grid-template-columns:1fr; gap:36px; }
+    .welcome-art img{ height:360px; }
+    .room-grid, .dine-grid{ grid-template-columns:repeat(2,1fr); }
+    .amenity-grid{ grid-template-columns:repeat(2,1fr); }
+    .gallery-grid{ grid-template-columns:repeat(3,1fr); }
+    .gallery-grid .g-item:nth-child(4), .gallery-grid .g-item:nth-child(5){ display:none; }
+    .testi-row{ grid-template-columns:1fr; gap:40px; }
+    .foot-grid{ grid-template-columns:1fr 1fr; }
+    .booking-bar{ grid-template-columns:1fr 1fr; }
+    .booking-submit{ grid-column:span 2; padding:16px; }
+  }
+  @media (max-width:700px){
+    .utility-bar .u-links{ display:none; }
+    .wrap{ padding:0 20px; }
+    .nav-links{ position:fixed; top:0; right:0; height:100vh; width:78%; max-width:300px; background:var(--forest); flex-direction:column; align-items:flex-start; justify-content:center; padding:40px; gap:26px; transform:translateX(100%); transition:transform .35s ease; }
+    .nav-links.open{ transform:translateX(0); }
+    .nav-links a{ color:#fff; }
+    .menu-toggle{ display:block; }
+    .hero{ height:auto; padding:90px 0 70px; }
+    .booking-bar{ grid-template-columns:1fr; margin:24px 20px 0; }
+    .booking-field{ border-right:none; border-bottom:1px solid var(--line); }
+    .booking-submit{ grid-column:span 1; }
+    .room-grid, .dine-grid{ grid-template-columns:1fr; }
+    .amenity-grid{ grid-template-columns:1fr; }
+    .gallery-grid{ grid-template-columns:repeat(2,1fr); }
+    .gallery-grid .g-item:nth-child(3){ display:none; }
+    .foot-grid{ grid-template-columns:1fr; gap:32px; }
+    section{ padding:70px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="utility-bar">
+  <div class="wrap">
+    <span>Epie Creek Waterfront, Yenagoa, Bayelsa State</span>
+    <div class="u-links">
+      <a href="mailto:reservations@nunriverhotel.com.ng">reservations@nunriverhotel.com.ng</a>
+      <a href="tel:+2348030000000">+234 803 000 0000</a>
+    </div>
+  </div>
+</div>
+
+<header id="siteHeader">
+  <nav class="wrap">
+    <a href="#top" class="brand">
+      <img src="images/icon.png" alt="" class="brand-icon">
+      <span class="brand-text">Nun River Hotel &amp; Spa</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">&#9776;</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#rooms">Rooms</a>
+      <a href="#dining">Dining</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#location">Location</a>
+      <a href="#book" class="btn btn-primary">Book Now</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" style="padding:0;">
+  <div class="hero-inner">
+    <span class="kicker">Yenagoa &middot; Bayelsa State &middot; Nigeria</span>
+    <h1>Five-Star Comfort on the Nun River</h1>
+    <p>A waterfront hotel on Epie Creek, offering elegant rooms, riverside dining, and warm Ijaw hospitality in the heart of Yenagoa.</p>
+    <a href="#rooms" class="btn btn-primary" style="border-color:var(--gold-deep); background:var(--gold-deep);">Explore Rooms</a>
+  </div>
+</section>
+
+<div class="wrap">
+  <form class="booking-bar" id="book">
+    <div class="booking-field">
+      <label for="checkin">Check In</label>
+      <input type="date" id="checkin" name="checkin">
+    </div>
+    <div class="booking-field">
+      <label for="checkout">Check Out</label>
+      <input type="date" id="checkout" name="checkout">
+    </div>
+    <div class="booking-field">
+      <label for="guests">Guests</label>
+      <select id="guests" name="guests">
+        <option>1 Guest</option>
+        <option selected>2 Guests</option>
+        <option>3 Guests</option>
+        <option>4+ Guests</option>
+      </select>
+    </div>
+    <button type="submit" class="booking-submit">Check Availability</button>
+  </form>
+</div>
+
+<!-- ============ WELCOME ============ -->
+<section>
+  <div class="wrap welcome-grid">
+    <div class="welcome-art">
+      <img src="images/welcomepic.png" alt="Nun River Hotel exterior on Epie Creek at dusk">
+    </div>
+    <div class="welcome-copy">
+      <span class="kicker">Welcome</span>
+      <h2>A Five-Star Landmark on the Nun River</h2>
+      <p>Nun River Hotel &amp; Spa sits on a quiet bend of Epie Creek in Yenagoa, where the Niger Delta's waterways meet the everyday rhythm of Bayelsa's capital. Every room looks out over water or garden, and every evening ends with the sound of the creek.</p>
+      <p>We built the hotel around the region it belongs to, with brass fittings worked by local artisans, Ijaw textile motifs in the suites, and a kitchen that treats Bayelsa's rivers and farms as its pantry.</p>
+      <div class="welcome-stats">
+        <div><b>84</b><span>Rooms &amp; Suites</span></div>
+        <div><b>3</b><span>Restaurants &amp; Bars</span></div>
+        <div><b>2019</b><span>Opened</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROOMS ============ -->
+<section class="cream" id="rooms">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Rooms &amp; Suites</span>
+      <h2>Every Room Faces Water or Garden</h2>
+      <p>From creekview rooms to the Governor's Suite, each category is built for Bayelsa's climate, with deep verandas and cross-ventilation throughout.</p>
+    </div>
+    <div class="room-grid">
+      <div class="room-card">
+        <div class="room-art"><img src="images/roompic1.png" alt="Creekview Room"></div>
+        <div class="room-body">
+          <div class="meta">38 m&sup2; &middot; King or Twin</div>
+          <h3>Creekview Room</h3>
+          <p>Warm, uncluttered rooms with private balconies over Epie Creek and a reading nook by the window.</p>
+          <div class="room-foot"><div class="price">&#8358;185,000<span> / night</span></div><a href="#book">Book</a></div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-art"><img src="images/roompic3.png" alt="Garden Deluxe Room"></div>
+        <div class="room-body">
+          <div class="meta">44 m&sup2; &middot; King</div>
+          <h3>Garden Deluxe</h3>
+          <p>Ground-floor rooms opening onto the palm garden, with a freestanding tub and outdoor shower.</p>
+          <div class="room-foot"><div class="price">&#8358;210,000<span> / night</span></div><a href="#book">Book</a></div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-art"><img src="images/roompic5.png" alt="Executive Suite"></div>
+        <div class="room-body">
+          <div class="meta">72 m&sup2; &middot; Separate Lounge</div>
+          <h3>Executive Suite</h3>
+          <p>A corner suite with a private lounge, dining table for four, and wraparound river views.</p>
+          <div class="room-foot"><div class="price">&#8358;340,000<span> / night</span></div><a href="#book">Book</a></div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-art"><img src="images/roompic7.png" alt="Governor's Suite"></div>
+        <div class="room-body">
+          <div class="meta">130 m&sup2; &middot; Private Jetty Access</div>
+          <h3>Governor's Suite</h3>
+          <p>The hotel's signature suite, with a private plunge pool, study, and direct steps to our creek jetty.</p>
+          <div class="room-foot"><div class="price">&#8358;620,000<span> / night</span></div><a href="#book">Book</a></div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-art"><img src="images/roompic2.png" alt="Creekview Room balcony"></div>
+        <div class="room-body">
+          <div class="meta">38 m&sup2; &middot; Balcony Detail</div>
+          <h3>Creekview Balcony</h3>
+          <p>Step outside to a private balcony overlooking the creek, furnished for morning coffee or evening drinks.</p>
+          <div class="room-foot"><div class="price">&#8358;185,000<span> / night</span></div><a href="#book">Book</a></div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-art"><img src="images/roompic6.png" alt="Executive Suite lounge"></div>
+        <div class="room-body">
+          <div class="meta">72 m&sup2; &middot; Lounge Detail</div>
+          <h3>Executive Lounge</h3>
+          <p>A separate sitting area furnished for work or entertaining, apart from the bedroom itself.</p>
+          <div class="room-foot"><div class="price">&#8358;340,000<span> / night</span></div><a href="#book">Book</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DINING ============ -->
+<section class="forest" id="dining">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Dining</span>
+      <h2>Three Rooms, One River of Ingredients</h2>
+      <p>From Nun River catfish to Bayelsa's own periwinkle and fresh cassava, the kitchen sources within the delta wherever it can.</p>
+    </div>
+    <div class="dine-grid">
+      <div class="dine-card">
+        <div class="dine-img"><img src="images/diningpic1.png" alt="Ndoni Restaurant dining room on the water"></div>
+        <div class="dine-body">
+          <span class="meta">All Day &middot; Riverside &middot; 6:30am&ndash;11pm</span>
+          <h3>Ndoni Restaurant</h3>
+          <p>Our flagship dining room on the water, serving Niger Delta classics alongside an international a la carte menu.</p>
+        </div>
+      </div>
+      <div class="dine-card">
+        <div class="dine-img"><img src="images/diningpic2.png" alt="Ogboinba Lounge rooftop bar at sunset"></div>
+        <div class="dine-body">
+          <span class="meta">Evenings &middot; Rooftop</span>
+          <h3>Ogboinba Lounge</h3>
+          <p>A rooftop bar for palm-wine cocktails and small plates, with the best sunset view over the creek.</p>
+        </div>
+      </div>
+      <div class="dine-card">
+        <div class="dine-img"><img src="images/diningpic3.png" alt="In-room dining setup on a private balcony"></div>
+        <div class="dine-body">
+          <span class="meta">24 Hours</span>
+          <h3>In-Room Dining</h3>
+          <p>The full Ndoni menu, brought to your room or private balcony at any hour of the night.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AMENITIES ============ -->
+<section id="amenities">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Amenities</span>
+      <h2>Everything You Need, On Site</h2>
+    </div>
+    <div class="amenity-grid">
+      <div class="amenity-item">
+        <svg width="40" height="40" viewBox="0 0 40 40"><rect x="7" y="14" width="26" height="16" rx="2" fill="none" stroke="#1C3829" stroke-width="1.4"/><circle cx="20" cy="22" r="4" fill="none" stroke="#1C3829" stroke-width="1.4"/></svg>
+        <h4>Infinity Pool</h4>
+        <p>25-metre pool above the creek bank, open 6am&ndash;9pm.</p>
+      </div>
+      <div class="amenity-item">
+        <svg width="40" height="40" viewBox="0 0 40 40"><rect x="9" y="9" width="22" height="22" rx="11" fill="none" stroke="#1C3829" stroke-width="1.4"/><path d="M14 20 L18 24 L26 15" stroke="#1C3829" stroke-width="1.6" fill="none"/></svg>
+        <h4>Nun River Spa</h4>
+        <p>Six treatment rooms using shea, camwood and coconut oil.</p>
+      </div>
+      <div class="amenity-item">
+        <svg width="40" height="40" viewBox="0 0 40 40"><path d="M10 24 C 15 19 21 27 30 21" stroke="#1C3829" stroke-width="1.6" fill="none"/><circle cx="20" cy="20" r="15" fill="none" stroke="#1C3829" stroke-width="1.2"/></svg>
+        <h4>Creek Boat Cruise</h4>
+        <p>Private sunrise or sunset cruises with a boatman guide.</p>
+      </div>
+      <div class="amenity-item">
+        <svg width="40" height="40" viewBox="0 0 40 40"><rect x="8" y="8" width="24" height="24" rx="2" fill="none" stroke="#1C3829" stroke-width="1.4"/><path d="M14 20 L26 20 M20 14 L20 26" stroke="#1C3829" stroke-width="1.4"/></svg>
+        <h4>Meetings &amp; Events</h4>
+        <p>Two riverside function rooms seating up to 220 guests.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="cream tight" id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Gallery</span>
+      <h2>A Sense of the Place</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item"><img src="images/hotelpic1.png" alt="Hotel exterior on Epie Creek at twilight"></div>
+      <div class="g-item"><img src="images/hotelpic2.png" alt="Infinity pool overlooking the creek"></div>
+      <div class="g-item"><img src="images/hotelpic3.png" alt="Nun River Spa treatment room"></div>
+      <div class="g-item"><img src="images/hotelpic4.png" alt="Ndoni Restaurant interior"></div>
+      <div class="g-item"><img src="images/hotelpic5.png" alt="Guests on an Epie Creek boat cruise"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCATION ============ -->
+<section id="location">
+  <div class="wrap loc-grid">
+    <div>
+      <span class="kicker">Location</span>
+      <h2 style="font-size:clamp(28px,3.2vw,38px); margin:14px 0 10px;">Yenagoa, Bayelsa State</h2>
+      <p style="color:var(--ink-soft);">Set on Epie Creek, ten minutes from Government House and twelve from Bayelsa International Airport, with the state's main markets and the Ox-Bow Lake within easy reach.</p>
+      <ul class="loc-list">
+        <li><b>Bayelsa International Airport</b><span>12 min &middot; 8 km</span></li>
+        <li><b>Swali Market</b><span>9 min &middot; 5 km</span></li>
+        <li><b>Ox-Bow Lake</b><span>18 min &middot; 11 km</span></li>
+        <li><b>Yenagoa City Centre</b><span>7 min &middot; 4 km</span></li>
+      </ul>
+    </div>
+    <div class="map-frame">
+      <iframe
+        src="https://maps.google.com/maps?q=Yenagoa%2C%20Bayelsa%20State%2C%20Nigeria&z=14&output=embed"
+        width="100%" height="400" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Map showing Nun River Hotel's location in Yenagoa, Bayelsa State">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="cream tight">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Guests</span>
+      <h2>What Stays With People</h2>
+    </div>
+    <div class="testi-row">
+      <div class="testi-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>"The creekview room alone was worth the trip, but it was the boat cruise at sunset that I still think about."</p>
+        <div class="who">Amara O. &middot; Lagos</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>"Held our conference for 180 delegates here. The riverside function room and the service made it feel effortless."</p>
+        <div class="who">Chidi E. &middot; Port Harcourt</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>"Genuinely the best banga soup I've had outside my grandmother's kitchen. Ndoni Restaurant is worth the visit alone."</p>
+        <div class="who">Tamuno-Boma S. &middot; Yenagoa</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta-banner">
+  <div class="wrap">
+    <span class="kicker" style="color:var(--forest-deep);">Reservations</span>
+    <h2 style="margin-top:16px;">Your Room on the River is Waiting</h2>
+    <a href="mailto:reservations@nunriverhotel.com.ng" class="btn btn-primary">Reserve Your Stay</a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><img src="images/icon.png" alt="">Nun River Hotel &amp; Spa</div>
+        <p>Epie Creek Waterfront, Amarata Road, Yenagoa, Bayelsa State, Nigeria.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <a href="mailto:reservations@nunriverhotel.com.ng">reservations@nunriverhotel.com.ng</a>
+        <span>+234 803 000 0000</span>
+        <span>+234 806 000 0000</span>
+      </div>
+      <div class="foot-col">
+        <h5>Explore</h5>
+        <a href="#rooms">Rooms &amp; Suites</a>
+        <a href="#dining">Dining</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#location">Location</a>
+      </div>
+      <div class="foot-col">
+        <h5>Follow</h5>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 Nun River Hotel &amp; Spa, Yenagoa. All rights reserved.</span>
+      <span>Epie Creek, Yenagoa, Nigeria.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  document.getElementById('book').addEventListener('submit', (e) => {
+    e.preventDefault();
+    window.location.href = '#rooms';
+  });
+</script>
+
+</body>
+</html>
